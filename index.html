@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Digital Seguro - Dicas de Segurança para a Melhor Idade</title>
+    <style>
+        /* --- VARIÁVEIS DE DESIGN E ACESSIBILIDADE --- */
+        :root {
+            --fundo-corpo: #f0f4f8;
+            --fundo-cartao: #ffffff;
+            --texto-principal: #1a202c;
+            --texto-suave: #4a5568;
+            --cor-primaria: #1a365d; /* Azul escuro de alta confiança */
+            --cor-primaria-hover: #2a4365;
+            --cor-destaque: #0d9488; /* Verde azulado relaxante */
+            --cor-perigo: #e11d48; /* Vermelho vibrante de alerta */
+            --cor-perigo-hover: #be123c;
+            --cor-borda: #cbd5e1;
+            --sombra-cartao: 0 4px 10px rgba(0, 0, 0, 0.08);
+            
+            /* Fontes */
+            --familia-fonte: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --tamanho-fonte-base: 19px; /* Fonte maior por padrão para melhor leitura */
+            --tamanho-titulo: 2.2rem;
+            --tamanho-subtitulo: 1.5rem;
+        }
+
+        /* --- RESET BÁSICO --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--familia-fonte);
+            font-size: var(--tamanho-fonte-base);
+            line-height: 1.7;
+            background-color: var(--fundo-corpo);
+            color: var(--texto-principal);
+            transition: background-color 0.3s, color 0.3s;
+            padding-bottom: 60px;
+        }
+
+        .conteiner {
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- CONTROLES DE ACESSIBILIDADE (TRUQUE CSS) --- */
+        .gatilho-acessibilidade {
+            position: absolute;
+            opacity: 0;
+            z-index: -1;
+            width: 0;
+            height: 0;
+        }
+
+        /* Barra de Ferramentas Fixa no Topo */
+        .barra-cabecalho-acessibilidade {
+            background-color: #1a202c;
+            color: #ffffff;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--cor-destaque);
+        }
+
+        .barra-cabecalho-acessibilidade .conteiner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .titulo-acessibilidade {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #e2e8f0;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .botoes-acessibilidade {
+            display: flex;
+            gap: 12px;
+        }
+
+        .botao-acessibilidade {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #2d3748;
+            border: 2px solid #cbd5e1;
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.95rem;
+            user-select: none;
+            transition: all 0.2s;
+        }
+
+        .botao-acessibilidade:hover {
+            background-color: #4a5568;
+            border-color: #ffffff;
+        }
+
+        /* --- COMPORTAMENTOS DOS TOGGLES ACESSIBILIDADE VIA CSS --- */
+        
+        /* 1. Fonte Extra Grande */
+        #alternar-fonte:checked ~ .envelopador-aplicativo {
+            --tamanho-fonte-base: 23px;
+            --tamanho-titulo: 2.6rem;
+            --tamanho-subtitulo: 1.8rem;
+        }
+        #alternar-fonte:checked ~ .envelopador-aplicativo #rotulo-fonte {
+            background-color: var(--cor-destaque);
+            border-color: #ffffff;
+        }
+
+        /* 2. Alto Contraste */
+        #alternar-contraste:checked ~ .envelopador-aplicativo {
+            --fundo-corpo: #000000;
+            --fundo-cartao: #121212;
+            --texto-principal: #ffffff;
+            --texto-suave: #f7fafc;
+            --cor-primaria: #ffff00; /* Amarelo de alto contraste */
+            --cor-primaria-hover: #eaea00;
+            --cor-destaque: #00ff00; /* Verde puro */
+            --cor-perigo: #ff0000; /* Vermelho puro */
+            --cor-borda: #ffff00;
+            --sombra-cartao: none;
+        }
+
+        #alternar-contraste:checked ~ .envelopador-aplicativo .barra-cabecalho-acessibilidade {
+            background-color: #000000;
+            border-bottom: 3px solid #ffff00;
+        }
+
+        #alternar-contraste:checked ~ .envelopador-aplicativo .botao-acessibilidade {
+            background-color: #000000;
+            border-color: #ffff00;
+            color: #ffff00;
+        }
+
+        #alternar-contraste:checked ~ .envelopador-aplicativo #rotulo-contraste {
+            background-color: #ffff00;
+            color: #000000;
+            border-color: #000000;
+        }
+
+        #alternar-contraste:checked ~ .envelopador-aplicativo .banner-principal {
+            background: #121212;
+            border: 4px solid #ffff00;
+            color: #ffffff;
+        }
+
+        #alternar-contraste:checked ~ .envelopador-aplicativo .banner-principal h1,
+        #alternar-contraste:checked ~ .envelopador-aplicativo .banner-principal p {
+            color: #ffffff;
+        }
+
+        #alternar-contraste:checked ~ .envelopador-aplicativo .cartao {
+            border: 3px solid #ffff00;
+            background-color: #000000;
+        }
+
+        #alternar-contrast:checked ~ .envelopador-aplicativo .icone-cartao {
+            fill: #ffff00;
+        }
+
+        #alternar-contraste:checked ~ .envelopador-aplicativo .botao-ajuda {
+            background-color: #ff0000 !important;
+            color: #ffffff !important;
+            border: 3px solid #ffffff !important;
+        }
+
+        #alternar-contraste:checked ~ .envelopador-aplicativo .item-sinal-alerta {
+            border-color: #ff0000;
+            background-color: #121212;
+        }
+
+
+        /* --- INÍCIO: BANNER PRINCIPAL --- */
+        .banner-principal {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 40px 30px;
+            margin-top: 25px;
+            margin-bottom: 35px;
+            text-align: center;
+            box-shadow: var(--sombra-cartao);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner-principal h1 {
+            font-size: var(--tamanho-titulo);
+            margin-bottom: 15px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .banner-principal p {
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin: 0 auto 25px auto;
+            color: #e2e8f0;
+        }
+
+        /* Botão de Ajuda Funcional (CSS Checkbox Modal) */
+        .botao-ajuda {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background-color: var(--cor-perigo);
+            color: #ffffff;
+            padding: 16px 32px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.4);
+            transition: transform 0.2s, background-color 0.2s;
+            text-decoration: none;
+        }
+
+        .botao-ajuda:hover {
+            background-color: var(--cor-perigo-hover);
+            transform: scale(1.03);
+        }
+
+        /* --- MODAL DE AJUDA FUNCIONAL (CSS APENAS) --- */
+        .modal-ajuda {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(15, 23, 42, 0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .cartao-modal {
+            background-color: var(--fundo-cartao);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 600px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border: 4px solid var(--cor-perigo);
+            position: relative;
+        }
+
+        .cabecalho-modal {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--cor-perigo);
+            margin-bottom: 20px;
+        }
+
+        .titulo-modal {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .corpo-modal p {
+            margin-bottom: 15px;
+        }
+
+        .contatos-modal {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .contatos-modal {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cartao-contato-modal {
+            background-color: #f8fafc;
+            border: 2px solid var(--cor-borda);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        #alternar-contraste:checked ~ .envelopador-aplicativo .cartao-contato-modal {
+            background-color: #000000;
+            border-color: #ffff00;
+        }
+
+        .numero-contato-modal {
+            display: block;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--cor-perigo);
+            margin-top: 5px;
+        }
+
+        .botao-fechar-modal {
+            display: block;
+            text-align: center;
+            background-color: var(--cor-primaria);
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-top: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            border: 2px solid transparent;
+        }
+
+        .botao-fechar-modal:hover {
+            background-color: var(--cor-primaria-hover);
+        }
+
+        #alternar-contraste:checked ~ .envelopador-aplicativo .botao-fechar-modal {
+            background-color: #ffff00;
+            color: #000000;
+        }
+
+        /* Lógica para mostrar o modal quando o checkbox de ajuda estiver ativo */
+        #alternar-ajuda:checked ~ .modal-ajuda {
+            display: flex;
+        }
+
+
+        /* --- SEÇÕES: TÍTULO PADRÃO --- */
+        .titulo-secao {
+            font-size: var(--tamanho-subtitulo);
+            color: var(--cor-primaria);
+            margin: 40px 0 20px 0;
+            padding-bottom: 8px;
+            border-bottom: 4px solid var(--cor-destaque);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        #alternar-contraste:checked ~ .envelopador-aplicativo .titulo-secao {
+            color: #ffff00;
+            border-bottom-color: #ffff00;
+        }
+
+
+        /* --- SEÇÃO: DICAS IMPORTANTES (3 CARDS CURTOS) --- */
+        .grade-dicas {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .cartao {
+            background-color: var(--fundo-cartao);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--sombra-cartao);
+            border-left: 8px solid var(--cor-destaque);
+            transition: transform 0.2s;
+        }
+
+        .cartao:hover {
+            transform: translateY(-2px);
+        }
+
+        .cabecalho-cartao {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .icone-cartao {
+            width: 38px;
+            height: 38px;
+            fill: var(--cor-destaque);
+            flex-shrink: 0;
+        }
+
+        .titulo-cartao {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--cor-primaria);
+        }
+
+        #alternar-contraste:checked ~ .envelopador-aplicativo .titulo-cartao {
+            color: #ffff00;
+        }
+
+
+        /* --- SEÇÃO: DIREITOS NA INTERNET --- */
+        .caixa-direitos {
+            background-color: var(--fundo-cartao);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--sombra-cartao);
+            border: 2px solid var(--cor-borda);
+        }
+
+        .introducao-direitos {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--cor-destaque);
+            margin-bottom: 15px;
+        }
+
+        #alternar-contraste:checked ~ .envelopador-aplicativo .introducao-direitos {
+            color: #00ff00;
+        }
+
+        .lista-direitos {
+            list-style: none;
+        }
+
+        .lista-direitos li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 20px;
+        }
+
+        .lista-direitos li::before {
+            content: "🛡️";
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 1.3rem;
+        }
+
+
+        /* --- SEÇÃO: COMO SABER SE ESTOU CAINDO EM UM GOLPE? --- */
+        .caixa-deteccao-golpe {
+            background-color: var(--fundo-cartao);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--sombra-cartao);
+            border: 2px solid var(--cor-borda);
+        }
+
+        .introducao-golpe {
+            margin-bottom: 20px;
+        }
+
+        .lista-sinais-alerta {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .item-sinal-alerta {
+            background-color: #fff1f2;
+            border: 2px solid #fecdd3;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .icone-sinal-alerta {
+            font-size: 1.8rem;
+            flex-shrink: 0;
+            background-color: #ffe4e6;
+            width: 48px;
+            height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .conteudo-sinal-alerta h4 {
+            color: #9f1239;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        #alternar-contraste:checked ~ .envelopador-aplicativo .conteudo-sinal-alerta h4 {
+            color: #ff0000;
+        }
+
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+            border-top: 2px solid var(--cor-borda);
+            color: var(--texto-suave);
+        }
+
+        footer p {
+            margin-bottom: 5px;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 600px) {
+            :root {
+                --tamanho-fonte-base: 17px;
+                --tamanho-titulo: 1.6rem;
+                --tamanho-subtitulo: 1.25rem;
+            }
+
+            .barra-cabecalho-acessibilidade .conteiner {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+
+            .botoes-acessibilidade {
+                flex-direction: column;
+            }
+
+            .botao-acessibilidade {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .banner-principal {
+                padding: 30px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Inputs invisíveis para controle de estado via CSS -->
+    <input type="checkbox" id="alternar-fonte" class="gatilho-acessibilidade">
+    <input type="checkbox" id="alternar-contraste" class="gatilho-acessibilidade">
+    <input type="checkbox" id="alternar-ajuda" class="gatilho-acessibilidade">
+
+    <div class="envelopador-aplicativo">
+        
+        <!-- Barra superior de acessibilidade -->
+        <div class="barra-cabecalho-acessibilidade">
+            <div class="conteiner">
+                <span class="titulo-acessibilidade">Ajustes Visuais:</span>
+                <div class="botoes-acessibilidade">
+                    <label for="alternar-fonte" id="rotulo-fonte" class="botao-acessibilidade" tabindex="0">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;">
+                            <path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/>
+                        </svg>
+                        Letra Maior
+                    </label>
+                    <label for="alternar-contraste" id="rotulo-contraste" class="botao-acessibilidade" tabindex="0">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93s3.05-7.44 7-7.93v15.86z"/>
+                        </svg>
+                        Contraste
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL DE AJUDA FUNCIONAL (Ativado pelo checkbox #alternar-ajuda) -->
+        <section class="modal-ajuda" aria-modal="true" role="dialog">
+            <div class="cartao-modal">
+                <div class="cabecalho-modal">
+                    <span style="font-size: 2.2rem;">🚨</span>
+                    <h2 class="titulo-modal">Socorro Rápido: O que fazer?</h2>
+                </div>
+                <div class="corpo-modal">
+                    <p><strong>Não entre em pânico!</strong> Se alguém pediu dinheiro ou fez você se sentir pressionado(a), faça o seguinte agora mesmo:</p>
+                    <p style="padding-left: 15px; border-left: 4px solid var(--cor-perigo); font-weight: bold; margin: 15px 0;">
+                        1. Desligue a ligação imediatamente.<br>
+                        2. Não faça nenhuma transferência (PIX).<br>
+                        3. Ligue para um familiar próximo ou para a polícia.
+                    </p>
+                    
+                    <div class="contatos-modal">
+                        <div class="cartao-contato-modal">
+                            <span>Polícia Militar</span>
+                            <span class="numero-contato-modal">190</span>
+                        </div>
+                        <div class="cartao-contato-modal">
+                            <span>Denunciar Golpe</span>
+                            <span class="numero-contato-modal">181</span>
+                        </div>
+                    </div>
+                </div>
+                <label for="alternar-ajuda" class="botao-fechar-modal">Fechar e Voltar</label>
+            </div>
+        </section>
+
+        <main class="conteiner">
+
+            <!-- INÍCIO: BANNER COM BOTÃO DE AJUDA -->
+            <section class="banner-principal">
+                <h1>
+                    <svg class="icone-cartao" style="fill: #ffffff; width: 44px; height: 44px;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+                    </svg>
+                    Guia Digital Seguro
+                </h1>
+                <p>Navegue na internet de forma tranquila. Aqui você encontra dicas rápidas e fáceis para se proteger no dia a dia.</p>
+                
+                <!-- O botão é um rótulo que ativa o checkbox invisible, abrindo o painel de ajuda -->
+                <label for="alternar-ajuda" class="botao-ajuda">
+                    <span style="font-size: 1.4rem;">⚠️</span>
+                    Precisa de Ajuda Urgente? Clique aqui!
+                </label>
+            </section>
+
+
+            <!-- SEÇÃO 1: DICAS IMPORTANTES (3 cards curtos e simples) -->
+            <h2 class="titulo-secao">
+                <span style="font-size: 1.6rem;">💡</span>
+                Dicas Importantes e Rápidas
+            </h2>
+
+            <section class="grade-dicas">
+                <!-- Dica 1: Senhas -->
+                <article class="cartao">
+                    <div class="cabecalho-cartao">
+                        <svg class="icone-cartao" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+                        </svg>
+                        <h3 class="titulo-cartao">1. Crie senhas difíceis</h3>
+                    </div>
+                    <p class="texto-cartao">Nunca use números fáceis como sua data de nascimento ou "123456". Uma ótima ideia é anotar suas senhas em um caderninho de papel guardado em casa!</p>
+                </article>
+
+                <!-- Dica 2: Desconfie de urgência -->
+                <article class="cartao">
+                    <div class="cabecalho-cartao">
+                        <svg class="icone-cartao" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M22 5.72l-4.6-3.86-1.29 1.53 4.6 3.86L22 5.72zM7.88 3.39L6.6 1.86 2 5.71l1.29 1.53 4.59-3.85zM12.5 8H11v6l4.75 2.85.75-1.23-4-2.37V8zM12 4c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 16c-3.86 0-7-3.14-7-7s3.14-7 7-7 7 3.14 7 7-3.14 7-7 7z"/>
+                        </svg>
+                        <h3 class="titulo-cartao">2. Respire fundo e tenha calma</h3>
+                    </div>
+                    <p class="texto-cartao">Os golpistas adoram fingir que algo é "muito urgente". Se alguém pedir dinheiro rápido para resolver um problema, desligue e fale com um parente primeiro.</p>
+                </article>
+
+                <!-- Dica 3: Links suspeitos -->
+                <article class="cartao">
+                    <div class="cabecalho-cartao">
+                        <svg class="icone-cartao" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/>
+                        </svg>
+                        <h3 class="titulo-cartao">3. Não toque em links azuis</h3>
+                    </div>
+                    <p class="texto-cartao">Sabe aquelas mensagens com letras azuis para clicar? Se vierem de números desconhecidos, não toque nelas. Elas podem tentar roubar seus dados.</p>
+                </article>
+            </section>
+
+
+            <!-- SEÇÃO 2: DIREITOS NA INTERNET -->
+            <h2 class="titulo-secao">
+                <span style="font-size: 1.6rem;">⚖️</span>
+                Seus Direitos na Internet
+            </h2>
+
+            <section class="caixa-direitos">
+                <p class="introducao-direitos">A lei brasileira protege você no mundo digital! Conheça alguns direitos garantidos:</p>
+                <ul class="lista-direitos">
+                    <li>
+                        <strong>Acessibilidade garantida por lei:</strong> 
+                        Os sites da internet e aplicativos públicos devem ter letras grandes e botões fáceis de enxergar para idosos. É o seu direito de ler com conforto.
+                    </li>
+                    <li>
+                        <strong>Seus dados são particulares:</strong> 
+                        Nenhuma empresa ou banco pode vender, doar ou usar o seu número de celular e informações sem a sua autorização por escrito.
+                    </li>
+                    <li>
+                        <strong>Proteção contra cobranças indesejadas:</strong> 
+                        Se fizerem uma contratação no seu nome pela internet de forma enganosa, você tem direito a cancelar imediatamente e receber seu dinheiro de volta.
+                    </li>
+                    <li>
+                        <strong>Atendimento especializado e humano:</strong> 
+                        Você sempre tem direito a falar com uma pessoa de verdade para resolver problemas de internet ou banco, sem ser obrigado a lidar apenas com máquinas ou robôs.
+                    </li>
+                </ul>
+            </section>
+
+
+            <!-- SEÇÃO 3: COMO SABER SE ESTOU CAINDO EM UM GOLPE? -->
+            <h2 class="titulo-secao">
+                <span style="font-size: 1.6rem;">🔍</span>
+                Como saber se estou caindo em um golpe?
+            </h2>
+
+            <section class="caixa-deteccao-golpe">
+                <p class="introducao-golpe">Fique atento aos <strong>sinais de alerta</strong>. Se acontecer alguma das situações abaixo, desconfie na hora!</p>
+                
+                <div class="lista-sinais-alerta">
+                    
+                    <!-- Sinal de Alerta 1 -->
+                    <div class="item-sinal-alerta">
+                        <div class="icone-sinal-alerta">🤫</div>
+                        <div class="conteudo-sinal-alerta">
+                            <h4>Pedem para manter segredo</h4>
+                            <p>O golpista diz "não conte isso para ninguém, resolva logo". Eles fazem isso para impedir que você peça conselho para sua família.</p>
+                        </div>
+                    </div>
+
+                    <!-- Sinal de Alerta 2 -->
+                    <div class="item-sinal-alerta">
+                        <div class="icone-sinal-alerta">💸</div>
+                        <div class="conteudo-sinal-alerta">
+                            <h4>Exigem um pagamento em PIX para liberar um benefício</h4>
+                            <p>Se alguém prometer dinheiro, aposentadoria ou prêmios, mas disser que você precisa "pagar uma taxinha antes" para receber, é golpe garantido.</p>
+                        </div>
+                    </div>
+
+                    <!-- Sinal de Alerta 3 -->
+                    <div class="item-sinal-alerta">
+                        <div class="icone-sinal-alerta">📱</div>
+                        <div class="conteudo-sinal-alerta">
+                            <h4>Ligação fingindo ser um parente chorando</h4>
+                            <p>Eles simulam ligações desesperadas de filhos ou netos dizendo que sofreram um acidente. Desligue e ligue você mesmo para esse parente pelo número comum de sempre.</p>
+                        </div>
+                    </div>
+
+                    <!-- Sinal de Alerta 4 -->
+                    <div class="item-sinal-alerta">
+                        <div class="icone-sinal-alerta">🔑</div>
+                        <div class="conteudo-sinal-alerta">
+                            <h4>Pedem fotos de documentos ou senhas pelo WhatsApp</h4>
+                            <p>Organizações sérias e bancos nunca vão pedir que você tire foto do seu cartão de crédito ou envie sua senha secreta por mensagens de celular.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <div class="conteiner">
+                <p><strong>Guia Digital Seguro © 2026</strong></p>
+                <p style="font-size: 0.9rem;">Tudo construído de forma acessível para computadores e celulares de todos os tamanhos.</p>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>
